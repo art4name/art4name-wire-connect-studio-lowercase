@@ -1,0 +1,6 @@
+{
+  "name": "文字つなぎスタジオ",
+  "description": "A〜ZのPNG文字画像を登録し、英単語を重ねて並べてPDF保存できるWebツール",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
