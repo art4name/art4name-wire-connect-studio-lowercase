@@ -24,6 +24,7 @@ import {
   loadAllGlyphs,
   loadAppStateFromDualStorage,
   loadAppStateFromLocalStorage,
+  parseFontBackupFile,
   saveAppState,
   saveGlyph,
   saveMultipleGlyphs,
@@ -202,9 +203,34 @@ export default function App() {
         DEFAULT_LAYOUT_SETTINGS
       ),
     ])
-      .then(([loadedGlyphs, loadedWord, loadedSettings]) => {
+        .then(async ([initialGlyphs, loadedWord, loadedSettings]) => {
         if (!active) return;
-        const migratedSettings = applySettingsMigration(loadedSettings);
+        let loadedGlyphs = initialGlyphs;
+        let settingsSource: Partial<LayoutSettings> = loadedSettings;
+        if (Object.keys(loadedGlyphs).length === 0) {
+          try {
+            const res = await fetch('/default-font.json');
+            if (res.ok) {
+              const text = await res.text();
+              const parsed = await parseFontBackupFile(
+                new File([text], 'default-font.json')
+              );
+              await saveMultipleGlyphs(parsed.entries);
+              const map: GlyphMap = {};
+              for (const entry of parsed.entries) {
+                map[entry.letter] = entry;
+              }
+              loadedGlyphs = map;
+              if (parsed.settings) {
+                settingsSource = { ...loadedSettings, ...parsed.settings };
+              }
+            }
+          } catch {
+            // No default font available; continue with an empty set
+          }
+        }
+        if (!active) return;
+        const migratedSettings = applySettingsMigration(settingsSource);
         if (
           !migratedSettings.guideLinesCustomized &&
           Object.keys(loadedGlyphs).length > 0
