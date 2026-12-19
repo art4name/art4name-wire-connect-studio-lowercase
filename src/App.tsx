@@ -297,7 +297,39 @@ export default function App() {
       urls.clear();
     };
   }, []);
+  useEffect(() => {
+    if (!hasHydratedState || isLoadingGlyphs) return;
+    if (Object.keys(glyphs || {}).length > 0) return;
 
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}default-font.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (cancelled) return;
+        if (data && typeof data === 'object') {
+          if (Array.isArray(data.glyphs)) {
+            const map: Record<string, unknown> = {};
+            for (const item of data.glyphs) {
+              if (item && typeof item.letter === 'string') {
+                map[item.letter] = item;
+              }
+            }
+            setGlyphs(map as never);
+          } else if (data.glyphs && typeof data.glyphs === 'object') {
+            setGlyphs(data.glyphs as never);
+          }
+        }
+      } catch {
+        // Ignore auto-load errors and keep manual import fallback
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hasHydratedState, isLoadingGlyphs, glyphs]);
   // Dual-layer auto-save for settings and word
   useEffect(() => {
     if (!hasHydratedState) return;
