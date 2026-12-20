@@ -222,8 +222,12 @@ export default function App() {
               }
               loadedGlyphs = map;
               if (parsed.settings) {
-                settingsSource = { ...loadedSettings, ...parsed.settings };
-              }
+  settingsSource = {
+    ...loadedSettings,
+    ...parsed.settings,
+    guideLines: DEFAULT_NOTEBOOK_GUIDE_LINES,
+  };
+}
             }
           } catch {
             // No default font available; continue with an empty set
