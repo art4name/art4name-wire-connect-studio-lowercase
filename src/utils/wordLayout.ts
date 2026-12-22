@@ -201,7 +201,10 @@ export function computeWordLayout(
       itemHeight = rawH * commonScale;
 
       const baselineRatio =
-      deriveDefaultGuidePlacement(letter, currMetrics).baselineY;
+  entry.guideCustomized && typeof entry.baselineY === 'number'
+    ? entry.baselineY
+    : deriveDefaultGuidePlacement(letter, currMetrics).baselineY;
+
       baseTopY = wordBaselineY - baselineRatio * itemHeight;
     } else {
       itemHeight = notebookHeight * 0.52;
