@@ -70,15 +70,15 @@ export interface NotebookGuideLines {
 }
 
 export const DEFAULT_GLYPH_SCALE = 1.0;
-export const DEFAULT_GLYPH_BASELINE_Y = 0.74;
+export const DEFAULT_GLYPH_BASELINE_Y = 0.7;
 
 export const DEFAULT_NOTEBOOK_GUIDE_LINES: NotebookGuideLines = {
-  topLineY: 0.22,
-  firstMidLineY: 0.34,
-  secondMidLineY: 0.46,
-  thirdMidLineY: 0.58,
+  topLineY: 0.31,
+  firstMidLineY: 0.4075,
+  secondMidLineY: 0.505,
+  thirdMidLineY: 0.6025,
   baselineY: DEFAULT_GLYPH_BASELINE_Y,
-  lowercaseBottomLineY: 0.66,
+  lowercaseBottomLineY: 0.645,
 };
 
 export interface GlyphMetrics {
