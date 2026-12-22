@@ -77,7 +77,7 @@ export const DEFAULT_NOTEBOOK_GUIDE_LINES: NotebookGuideLines = {
   firstMidLineY: 0.4075,
   secondMidLineY: 0.505,
   thirdMidLineY: 0.6025,
-  baselineY: DEFAULT_GLYPH_BASELINE_Y,
+  baselineY: 0.7,
   lowercaseBottomLineY: 0.645,
 };
 
