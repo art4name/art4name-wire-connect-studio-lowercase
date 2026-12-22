@@ -303,7 +303,7 @@ export function computeWordLayout(
         prevPlaced.item.x + prevPlaced.exitPoint.x * prevPlaced.item.width;
       const customShiftPx = (offsetX / 100) * notebookHeight;
       const unitToPx = 1 * renderScale;
-      const extraLetterOverlapPx = letter === 'o' ? 4 * unitToPx : letter === 'j' ? -8 * unitToPx : 0;
+      const extraLetterOverlapPx = letter === 'o' ? 4 * unitToPx : letter === 'j' ? -4 * unitToPx : 0;
       const overlapPx =
         entry && prevPlaced.item.kind === 'glyph'
           ? settings.normalOverlapPx * unitToPx + extraLetterOverlapPx
