@@ -446,7 +446,22 @@ export function deriveDefaultGuidePlacement(
       guideOffsetX: 0,
     };
   }
-
+  const isUpper = typeof letter === 'string' && /^[A-Z]$/.test(letter);
+  const isLower = typeof letter === 'string' && /^[a-z]$/.test(letter);
+  if (isUpper) {
+    return {
+      baselineY: 1,
+      notebookScale: DEFAULT_GLYPH_SCALE,
+      guideOffsetX: 0,
+    };
+  }
+  if (isLower) {
+    return {
+      baselineY: Math.min(band.bottom, 0.88),
+      notebookScale: DEFAULT_GLYPH_SCALE,
+      guideOffsetX: 0,
+    };
+  }
   void xHeightToCapRatio;
   return {
     baselineY: band.bottom,
