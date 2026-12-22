@@ -205,7 +205,7 @@ export function computeWordLayout(
     ? entry.baselineY
     : deriveDefaultGuidePlacement(letter, currMetrics).baselineY;
 
-      baseTopY = wordBaselineY - baselineRatio * itemHeight;
+      baseTopY = wordBaselineY - baselineRatio * itemHeight + itemHeight * 0.06;
     } else {
       itemHeight = notebookHeight * 0.52;
       itemWidth = Math.round(itemHeight * 0.72);
