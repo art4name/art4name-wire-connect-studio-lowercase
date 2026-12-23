@@ -5,8 +5,7 @@ export interface ProcessedWatermark {
   aspect: number;
 }
 
-export const WATERMARK_ASSET_PATH =
-  '/assets/aistudio/A4_size_Christmas_-_7_683726fd.png';
+export const WATERMARK_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/A4_size_Christmas_-_7_683726fd.png`;
 
 let cachedPromise: Promise<ProcessedWatermark> | null = null;
 
